@@ -272,6 +272,66 @@ module.exports = { topologicalSortKahn };
 
 // Dijistra's shortest distance algorithm MinHeap (pq) + Greedy
 
+var friendRequests = function(n, restrictions, requests) {
+    const parent = Array.from({ length: n }, (_, i) => i);
+    const rank = Array(n).fill(0);
+
+    function find(x) {
+        if (x === parent[x])
+            return x;
+
+        return parent[x] = find(parent[x]);
+    }
+
+    function union(x, y) {
+        const xParent = find(x);
+        const yParent = find(y);
+
+        if (xParent === yParent)
+            return;
+
+        if (rank[xParent] > rank[yParent]) {
+            parent[yParent] = xParent;
+        } else if (rank[xParent] < rank[yParent]) {
+            parent[xParent] = yParent;
+        } else {
+            parent[xParent] = yParent;
+            rank[yParent]++;
+        }
+    }
+
+    const result = [];
+
+    for (const [u, v] of requests) {
+        const rootU = find(u);
+        const rootV = find(v);
+
+        let canBeFriends = true;
+
+        if (rootU !== rootV) {
+            for (const [x, y] of restrictions) {
+                const rootX = find(x);
+                const rootY = find(y);
+
+                if (
+                    (rootX === rootU && rootY === rootV) ||
+                    (rootX === rootV && rootY === rootU)
+                ) {
+                    canBeFriends = false;
+                    break;
+                }
+            }
+        }
+
+        if (canBeFriends)
+            union(u, v);
+
+        result.push(canBeFriends);
+    }
+
+    return result;
+};
+
 
 class MinHeap {
     constructor() {

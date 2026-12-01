@@ -147,6 +147,66 @@ var peakIndexInMountainArray = function(arr) {
     return l
 };
 
+
+/**
+ * @param {number} n
+ * @param {number} a
+ * @param {number} b
+ * @param {number} c
+ * @return {number}
+ */
+
+var nthUglyNumber = function(n, a, b, c) {
+    a = BigInt(a);
+    b = BigInt(b);
+    c = BigInt(c);
+    n = BigInt(n);
+
+    function gcd(x, y) {
+        while (y !== 0n) {
+            [x, y] = [y, x % y];
+        }
+        return x;
+    }
+
+    function lcm(x, y) {
+        return (x / gcd(x, y)) * y;
+    }
+
+    const ab = lcm(a, b);
+    const ac = lcm(a, c);
+    const bc = lcm(b, c);
+
+    const abc = lcm(ab, c);
+
+    function count(x) {
+        return (
+            x / a +
+            x / b +
+            x / c -
+            x / ab -
+            x / ac -
+            x / bc +
+            x / abc
+        );
+    }
+
+    let left = 1n;
+    let right = 2000000000n;
+
+    while (left < right) {
+        const mid = left + (right - left) / 2n;
+
+        if (count(mid) >= n) {
+            right = mid;
+        } else {
+            left = mid + 1n;
+        }
+    }
+
+    return Number(left);
+};
+
 //
 
 /**

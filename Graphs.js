@@ -155,6 +155,84 @@ var validPath = function(n, edges, source, destination) {
     
 };
 
+/**
+ * @param {string} s
+ * @param {number[][]} pairs
+ * @return {string}
+ */
+
+var smallestStringWithSwaps = function(s, pairs) {
+    const n = s.length;
+
+    const parent = Array.from({ length: n }, (_, i) => i);
+    const rank = Array(n).fill(0);
+
+    function find(x) {
+        if (x === parent[x]) {
+            return x;
+        }
+
+        parent[x] = find(parent[x]);
+        return parent[x];
+    }
+
+    function union(x, y) {
+        const xParent = find(x);
+        const yParent = find(y);
+
+        if (xParent === yParent) {
+            return;
+        }
+
+        if (rank[xParent] > rank[yParent]) {
+            parent[yParent] = xParent;
+        } else if (rank[xParent] < rank[yParent]) {
+            parent[xParent] = yParent;
+        } else {
+            parent[xParent] = yParent;
+            rank[yParent]++;
+        }
+    }
+
+    for (const [a, b] of pairs) {
+        union(a, b);
+    }
+
+    const mp = new Map();
+
+    for (let i = 0; i < n; i++) {
+        const root = find(i);
+
+        if (!mp.has(root)) {
+            mp.set(root, []);
+        }
+
+        mp.get(root).push(i);
+    }
+
+    for (const indices of mp.values()) {
+        const chars = [];
+
+        for (const idx of indices) {
+            chars.push(s[idx]);
+        }
+
+        chars.sort();
+    }
+
+    const result = s.split("");
+
+    for (const indices of mp.values()) {
+        const chars = indices.map(idx => s[idx]).sort();
+
+        for (let k = 0; k < indices.length; k++) {
+            result[indices[k]] = chars[k];
+        }
+    }
+
+    return result.join("");
+};
+
 
 //
 

@@ -180,7 +180,40 @@ let resultS = reverseString(s)
 //console.log(resultS);
 
 
+/**
+ * @param {number[]} nums
+ * @return {number}
+ */
+var minimumAverageDifference = function (nums) {
+    let n = nums.length;
 
+    let preSum = [];
+    preSum.push(nums[0]);
+
+    for (let i = 1; i < n; i++) {
+        preSum.push(preSum[i - 1] + nums[i])
+    }
+
+    let idx = 0;
+    let min = Infinity;
+    
+    for (let i = 0; i < n; i++) {
+        
+        let left = Math.floor(preSum[i] / (i + 1))
+
+        let right = i == n - 1 ? 0 : Math.floor((preSum[n - 1] - preSum[i]) / (n - (i + 1)))
+        
+        let avgDiff = Math.abs(left - right)
+        if (avgDiff < min) {
+            min = avgDiff;
+            idx = i;
+        }
+    }
+
+
+    return idx;
+
+};
 // let t = [1,2,3,4]
 // let tt = [...t]
 

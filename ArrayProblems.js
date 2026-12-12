@@ -58,6 +58,43 @@ var removeElement = function(nums, val) {
 };
 
 /**
+ * @param {number[]} nums
+ * @return {number}
+ */
+var maxProduct = function(nums) {
+    
+    let firstMax = -Infinity;
+    let secondMax = -Infinity;
+
+    for(let num of nums){
+        num = Math.abs(num);
+
+        if(num > firstMax){
+            secondMax = firstMax;
+            firstMax = num
+        }else if (num > secondMax){
+            secondMax = num;
+        }
+    }
+
+    return firstMax * secondMax * 100000
+};
+
+
+
+// var maxProduct = function(nums) {
+    
+//     nums.sort((a,b) => Math.abs(b)-Math.abs(a));
+
+//     let product = 1;
+//     for(let i =0; i<2; i++){
+//         product *= Math.abs(nums[i])
+//     }
+
+//     return (product * 100000)
+// };
+
+/**
  * @param {number} n
  * @param {number} discount
  * @param {number[]} products

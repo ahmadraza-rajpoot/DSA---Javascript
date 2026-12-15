@@ -156,6 +156,59 @@ var validPath = function(n, edges, source, destination) {
 };
 
 /**
+ * @param {number[][]} land
+ * @return {number[][]}
+ */
+var findFarmland = function (land) {
+    
+    let n = land.length;
+    let m = land[0].length;
+    let directions = [[0, 1], [0, -1], [1, 0], [-1, 0]]
+    let visited = Array.from({ length: n }, () => new Array(m).fill(false))
+    let result = []
+
+    for (let i = 0; i < n; i++) {
+        for (let j = 0; j < m; j++) {
+            if (land[i][j] == 1 && visited[i][j] == false) {
+                let cordinates = [i, j]
+                const res = dfs(i, j, directions, land, n, m, visited, [-Infinity, -Infinity])
+
+                if (res[0] == -Infinity && res[1] == -Infinity) {
+                    cordinates.push(i, j)
+                } else {
+                    cordinates.push(...res)
+                }
+
+                result.push(cordinates)
+            }
+        }
+    }
+
+    return result;
+};
+
+function dfs(i, j, directions, land, n, m, visited, lastCor) {
+
+    visited[i][j] = true;
+    for (let dir of directions) {
+        let i_ = i + dir[0];
+        let j_ = j + dir[1];
+
+        if (isSafe(i_, j_, n, m) && land[i_][j_] == 1 && visited[i_][j_] == false) {
+            lastCor[0] = Math.max(lastCor[0], i_);
+            lastCor[1] = Math.max(lastCor[1], j_);
+            return dfs(i_, j_, directions, land, n, m, visited, lastCor)
+        }
+    }
+
+    return lastCor
+}
+
+function isSafe(i, j, n, m) {
+    return i < n && i >= 0 && j < m && j >= 0
+}
+
+/**
  * @param {string} s
  * @param {number[][]} pairs
  * @return {string}

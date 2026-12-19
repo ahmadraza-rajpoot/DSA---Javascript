@@ -46,6 +46,31 @@ let n = 4
 //console.log(powerOfTwo(n))
 
 
+let arr = [0, -5, 2,3,1];
+
+// function minNum(arr, i, min){
+//     if(i === arr.length){
+//         return min
+//     }
+//     min = Math.min(arr[i], min);
+
+//     return minNum(arr, i+1, min)
+// }
+
+function minNum(arr, i,){
+    if(i == arr.length - 1){
+        return arr[i]
+    }
+    return Math.min(arr[i], minNum(arr, i+1))
+}
+
+const result = minNum(arr, 0)
+console.log(result);
+
+
+
+
+
 // sum of all element in array
 
 let arr = [2,3,4,7]

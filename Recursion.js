@@ -83,7 +83,21 @@ function sum(n){
 
 //console.log(sum(arr.length-1))
 
+// count vowels in string using recursion.
+function count(str, i){
 
+    if(i === str.length) return 0;
+    
+    if("aeiou".includes(str[i])){
+        return 1 + count(str, i+1)
+    }else{
+        return count(str, i+1)
+    }
+}
+
+let str = "aeioulkjlk"
+
+console.log(count(str,0))
 
 // sum of all odd numbers in array
 

@@ -59,6 +59,43 @@ var removeElement = function(nums, val) {
 
 /**
  * @param {string} s
+ * @param {number} k
+ * @return {number}
+ */
+var minDeletion = function(s, k) {
+    
+    let freq = new Array(26).fill(0);
+    
+    let totalDisAlpha = 0;
+
+    for(let ch of s){
+        let idx = ch.charCodeAt(0) - 97;
+
+        if(freq[idx] == 0) totalDisAlpha++
+
+        freq[idx]++      
+    }
+
+    if(totalDisAlpha <= k) return 0;
+
+    freq.sort((a,b) => a-b);
+
+    let charRemove = totalDisAlpha - k;
+    
+    let ans = 0;
+
+    for(let i=0; i<freq.length; i++){
+        if(freq[i] == 0) continue;
+
+        ans+=freq[i];
+        charRemove--;
+
+        if(charRemove == 0) return ans;
+    }
+};
+
+/**
+ * @param {string} s
  * @return {string}
  */
 var replaceDigits = function (s) {
